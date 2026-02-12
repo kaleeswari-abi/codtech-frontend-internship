@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat App</title>
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Floating Neon Orbs */
+body::before, body::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #00f2fe, transparent);
+  filter: blur(100px);
+  animation: float 8s infinite alternate;
+}
+
+body::after {
+  background: radial-gradient(circle, #ff4ecd, transparent);
+  animation-delay: 3s;
+}
+
+@keyframes float {
+  from { transform: translateY(-30px); }
+  to { transform: translateY(30px); }
+}
+
+ .chat-box {
+  width: 330px;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 30px rgba(0,242,254,0.3);
+}
+
+.chat-box h3 {
+  text-align: center;
+  color: #00f2fe;
+  text-shadow: 0 0 10px #00f2fe;
+}
+
+.chat-box p {
+  background: rgba(255,255,255,0.25);
+  padding: 10px;
+  border-radius: 10px;
+  margin: 8px 0;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+  </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script>
+function ChatApp() {
+  const [message, setMessage] = React.useState("");
+  const [messages, setMessages] = React.useState([]);
+
+  const sendMessage = () => {
+    if(message.trim() === "") return;
+    setMessages([...messages, message]);
+    setMessage("");
+  };
+
+  return (
+    <div className="chat-box">
+      <h3>Chat UI</h3>
+      <div>
+        {messages.map((msg, i) => <p key={i}>{msg}</p>)}
+      </div>
+      <input value={message} onChange={e => setMessage(e.target.value)} />
+      <button onClick={sendMessage}>Send</button>
+    </div>
+  );
+}
+
+ReactDOM.render(<ChatApp />, document.getElementById("root"));
+</script>
+
+</body>
+</html>
